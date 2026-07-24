@@ -1,0 +1,63 @@
+body, html{
+    padding: 0;
+    margin:0;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    height: 100%;
+}
+
+.container{
+    background: linear-gradient(135deg,#9746e3,#23a4e9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+.content{
+    background-color: #fff;
+    padding: 2rem;
+    text-align: center;
+    border-radius: 15px;
+    max-width: 400px;
+    box-shadow: 10px 5px 5px #57565669;
+}
+
+.logo{
+    width:100px;
+    object-fit:contain;
+}
+
+h1{
+    color: rgba(25, 7, 7, 0.801);
+}
+p{
+    color: rgb(68, 90, 33);
+    margin-bottom:20px;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+}
+input[type="email"]{
+    padding: 0.5rem;
+    border-radius: 5px;
+    border:None;
+    background-color: #f6f2f2;
+    margin-bottom: 1rem;
+    box-shadow: 0.2em 0.3em gold;
+}
+
+button{
+    background-color: #372cc3c6;
+    color: #fbfbfb;
+    border-radius: 5px;
+    padding: 0.5rem;
+    border: None;
+    font-weight: 600;
+    transition: background-color 0.3s ease-in;
+    
+}
+
+button:hover{
+    background-color: #1e1b1b;
+}

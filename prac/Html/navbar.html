@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            color:white;
+            background-color: black;
+            margin: 0;
+            padding: 10px;
+        }
+        .head{
+            margin-bottom: 40px;
+        }
+        .nav{
+            /* border:1px solid rgb(10, 10, 10); */
+            background-color: #403f3f;
+            padding: 20px;
+            width:100vw;
+        }
+        .nav ul{
+            list-style-type:None;
+            display: flex;
+            justify-content: space-around;
+            margin:0;
+            padding:0;
+        }
+        
+        .nav li{
+            display: inline;
+        }
+
+        .nav a{
+            color:#ffff;
+            text-decoration: none;
+            background-color: orangered;
+            padding: 5px 15px;
+            position: relative;
+        }
+        .nav .login-btn{
+            background-color: rgb(6, 133, 237);
+            padding: 5px 15px;
+            color:white;
+            border-radius: 10px;
+            cursor:crosshair;
+        }
+        .nav a::after{
+            content:"";
+            position: absolute;
+            width:100%;
+            height:3px;
+            transform: scaleX(0);
+            background-color: rgb(195, 226, 43);
+            bottom:0;
+            left:0;
+            transition: transform 0.3s ease-in-out;
+        }
+        .nav a:hover::after{
+            transform: scaleX(1);
+        }
+
+        .nav-2{
+            background-color: #33852f;
+            /* border: 3px solid red; */
+            padding: 20px;
+            width:150px;
+        }
+
+        .nav-2 ul{
+            /* background-color: #fff; */
+            margin:0;
+            padding: 0;
+            display: inline;
+            list-style-type:none;
+        }
+        .nav-2 a{
+            color:white;
+            text-decoration: none;
+        }
+        .nav-2 li:hover{
+            background-color: #6ca339;
+        }
+        .nav-2 li{
+            margin-bottom: 10px;
+        }
+
+        .nav-2 .login-btn{
+            background-color: #44ba67;
+            border:none;
+            width:100%;
+            padding: 5px;
+            color:white;
+        }
+
+        .nav-3{
+            background-color: #2e8fa9;
+            padding: 20px;
+        }
+        .nav-3 ul{
+            list-style-type:None;
+            display: flex;
+            justify-content: space-around;
+            margin:0;
+            padding:0;
+            align-items: center;
+        }
+
+        .nav-3 a{
+            color:white;
+            text-decoration: none;
+            display: block;
+            padding: 5px;
+        }
+
+        .nav-3 .dropdown-content{
+          display: none;
+        }
+
+        .nav-3 .dropdown:hover .dropdown-content{
+            display: block;
+            position: absolute;
+            background-color: #278a8087;
+            min-width: 100px;
+        }
+
+
+    </style>
+</head>
+<body>
+    <header class="head">
+        <h1>The Navbar</h1>
+        <nav class="nav">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">Career</a></li>
+                <li><button type="submit" class="login-btn">Login</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <header class="head">
+        <h1>The Navbar</h1>
+        <nav class="nav-2">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">Career</a></li>
+                <li><button type="submit" class="login-btn">Login</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <header class="head">
+        <h1>The Navbar</h1>
+        <nav class="nav-3">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">About</a>
+                    <div class="dropdown-content">
+                        <a href="#">Blog</a>
+                        <a href="#">Team</a>
+                        <a href="#">Content</a>
+                    </div>
+                </li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">Career</a></li>
+                <li><button type="submit" class="login-btn">Login</button></li>
+            </ul>
+        </nav>
+    </header>
+</body>
+</html>
