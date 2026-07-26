@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bootstrap Carousel</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+
+    <style>
+      /* === Reset & Base === */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden; /* Prevent horizontal scroll at any viewport */
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background-color: black;
+      }
+
+      /* === Carousel images === */
+      .carousel-item img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+      }
+
+      /* === Product Grid === */
+      .container1 {
+        display: grid;
+        /* Use min(250px, 100%) so columns shrink below 250px on tiny screens */
+        grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+        grid-template-rows: auto;
+        gap: 20px;
+        margin-top: 50px;
+        padding: 0 10px; /* Small side padding so cards don't touch edges */
+        align-items: start;
+        flex: 1; /* Stretch to fill remaining viewport space */
+        align-content: start; /* Keep cards at top of the stretched area */
+        padding-bottom: 30px; /* Space before footer */
+      }
+
+      .item {
+        background-color: #fff;
+        display: flex;
+        flex-direction: column;
+        min-width: 0; /* Allow flex children to shrink below content size */
+        box-shadow: .5em 0.5em rgb(65, 64, 61);
+      }
+
+      .item img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+      }
+
+      .button {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        margin-top: auto;
+      }
+
+      /* === Footer === */
+      .footer {
+        background-color: #444343;
+        padding: 5px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        margin-top: 0;
+      }
+
+      .footer p {
+        margin: 0; /* Remove default <p> margin that causes extra space below footer */
+      }
+
+      /* === Navbar responsiveness at very small widths === */
+      .navbar {
+        flex-wrap: wrap;
+      }
+
+      .navbar .container-fluid {
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+
+      /* === Extra-small viewport tweaks (below 300px) === */
+      @media (max-width: 300px) {
+        .container1 {
+          gap: 10px;
+          padding: 0 5px;
+          margin-top: 20px;
+        }
+
+        .navbar-brand {
+          font-size: 0.9rem;
+        }
+
+        .footer {
+          font-size: 0.75rem;
+          padding: 4px;
+        }
+      }
+
+      /* === Ultra-narrow viewport (below 220px) === */
+      @media (max-width: 220px) {
+        /* Shrink navbar elements */
+        .navbar {
+          padding: 2px 0;
+        }
+
+        .navbar .container-fluid {
+          padding-left: 4px;
+          padding-right: 4px;
+          gap: 0;
+        }
+
+        .navbar-brand {
+          font-size: 0.75rem;
+          margin-right: 2px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          max-width: 60%;
+        }
+
+        .navbar-toggler {
+          padding: 2px 5px;
+          font-size: 0.7rem;
+        }
+
+        /* Tighten grid */
+        .container1 {
+          gap: 5px;
+          padding: 0 3px;
+          margin-top: 10px;
+          padding-bottom: 10px;
+        }
+
+        /* Shrink buttons inside cards */
+        .btn {
+          font-size: 0.75rem;
+          padding: 4px 8px;
+        }
+
+        /* Compact footer */
+        .footer {
+          font-size: 0.65rem;
+          padding: 3px;
+          word-break: break-word;
+        }
+
+        /* Shrink carousel controls so they don't overflow */
+        .carousel-control-prev,
+        .carousel-control-next {
+          width: 10%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Navbar</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Link</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Dropdown
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+        </li>
+      </ul>
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+    <div id="carouselExample" class="carousel slide">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="/images/india-4051753_1280.jpg" class="d-block w-100" alt="Slide 1" />
+    </div>
+    <div class="carousel-item">
+      <img src="/images/clouds-cloudy-countryside-236047.jpg" class="d-block w-100" alt="Slide 2" />
+    </div>
+    <div class="carousel-item">
+      <img src="/images/pexels-souvenirpixels-414612.jpg" class="d-block w-100" alt="Slide 3" />
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+    <div class="container1">
+      <div class="item">
+        <img src="/images/Screenshot (11).png" />
+        <div class="button">
+          <a href="https://www.google.com" class="btn btn-primary rounded-0">
+            Click
+          </a>
+        </div>
+      </div>
+      <div class="item">
+        <img src="/images/Screenshot (11).png" />
+        <div class="button">
+          <a href="https://www.google.com" class="btn btn-primary rounded-0">
+            Click
+          </a>
+        </div>
+      </div>
+      <div class="item">
+        <img src="/images/Screenshot (11).png" />
+        <div class="button">
+          <a href="https://www.google.com" class="btn btn-primary rounded-0">
+            Click
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>copyright &copy 2026 Anurag Thakur</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

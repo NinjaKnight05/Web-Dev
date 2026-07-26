@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            background-color: #f0f0f0;
+            padding: 20px;
+            margin:0;
+            font-family: sans-serif;
+        }
+        h1,h2{
+            color:black;
+        }
+
+        .container{
+            background-color: #fff;
+            border:1px solid black;
+            padding:10px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+        img{
+            flex: 1;        /* Fill remaining space after the h1 */
+            min-height: 0;  /* Allow shrinking below natural image height */
+            display: block;
+            width: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Lorem ipsum dolor sit</h1>
+        <img src="/images/clouds-cloudy-countryside-236047.jpg" alt="">
+    </div>
+</body>
+</html>

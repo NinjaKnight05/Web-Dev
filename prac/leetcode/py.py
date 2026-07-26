@@ -23,12 +23,12 @@
 # print(scam)
 
         
-class Solution:
-    def mergeTwoLists(self, list1: list, list2: list) -> list:
-        res = sorted(list1+list2)
-        print(res)
-r = Solution()
-r.mergeTwoLists([1,2,4],[3,6,7])
+
+def mergeTwoLists():
+     print("you ate apple")
+mergeTwoLists()
+print("done")
+
 
 
        
